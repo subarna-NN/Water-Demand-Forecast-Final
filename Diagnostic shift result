@@ -1,0 +1,32 @@
+==== DIAGNOSTICS (XGBoost, nominal 90%) ====
+
+ITEM 1 - Const+ToD coverage under shift (mean, worst zone):
+  season  winter: cov=0.912  (worst 0.880 @ DMA 6)
+  season  spring: cov=0.853  (worst 0.767 @ DMA 3)
+  season  summer: cov=0.899  (worst 0.858 @ DMA 8)
+  season  autumn: cov=0.914  (worst 0.880 @ DMA 8)
+  -- by temperature band --
+  temp     Cold: cov=0.913  (worst 0.878 @ DMA 6)
+  temp     Cool: cov=0.905  (worst 0.885 @ DMA 3)
+  temp     Warm: cov=0.896  (worst 0.859 @ DMA 5)
+  temp      Hot: cov=0.877  (worst 0.832 @ DMA 1)
+   hottest 10% wks: cov=0.906  (worst 0.856 @ DMA 8)
+  season-change wks: cov=0.902  (worst 0.870 @ DMA 5)
+           OVERALL: cov=0.898  (worst 0.888 @ DMA 9)
+
+ITEM 2 - do recency weighting AND ACI repair it? (coverage by season):
+              base  recency    ACI   (worst zone each)
+   winter :  0.912    0.915  0.916   worst[0.880/0.884/0.888]
+   spring :  0.853    0.864  0.862   worst[0.767/0.794/0.781]
+   summer :  0.899    0.900  0.920   worst[0.858/0.868/0.888]
+   autumn :  0.914    0.918  0.920   worst[0.880/0.880/0.892]
+  OVERALL :  0.898    0.903  0.907
+  fraction of zone×hour×season cells below 0.85:  base=0.191  recency=0.158  ACI=0.142
+  => simple fixes reduce but do NOT eliminate the failing cells.
+
+ITEM 3a - whole-day coverage: 0.320 of days cover all 24 hours  (autumn 0.43, spring 0.16, summer 0.28, winter 0.35)
+ITEM 3b - daily-volume intervals (target 0.90):
+   sum-of-hourly-edges   : coverage=0.979  width=114.8
+   direct daily conformal: coverage=0.872  width=72.4
+
+ITEM 4 - cells: 960 zone×hour×season cells, median pts≈126; coverage sd=0.059, 5th pct=0.789, frac<0.85=0.19
