@@ -1,0 +1,17 @@
+[step10] validation origins=24  test origins=53
+[step10] grid-searching hyperparameters on VALIDATION (matched conditional UCE) ...
+[step10] FROZEN from validation: sigma_T=3.0  tau=20  decay=10  (val UCE=0.0211)
+
+==== STEP 10: TEST-ONLY results (noise floor 6.5%) ====
+NATIVE:
+method                cov   width  fail%  spring  Winkler
+Const+ToD           0.891   5.013   21.4   0.845     7.19
+HCC(no temp)        0.900   5.077   15.2   0.857     7.11
+HCC+temp(frozen)    0.913   5.336    6.6   0.890     7.05
+
+MATCHED to 0.90:
+method               width  fail%  spring
+Const+ToD            5.168   17.6   0.855
+HCC(no temp)         5.072   15.4   0.857
+HCC+temp(frozen)     5.082   11.5   0.876
+[step10] saved step10_validation.csv  (frozen: sigma_T=3.0, tau=20, decay=10)
