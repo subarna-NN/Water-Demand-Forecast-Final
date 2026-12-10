@@ -1,0 +1,25 @@
+[step11] rolling evaluation (ACI warms up from first origin; test recorded only) ...
+  origin 50 / 108
+  origin 75 / 108
+  origin 100 / 108
+
+==== STEP 11 MAIN TABLE (held-out test, frozen sig=3,tau=20,decay=10; noise floor 6.5%) ====
+NATIVE:
+method                  cov   width  fail%  spring  Winkler
+Const+ToD(4-blk)      0.891   5.013   21.4   0.845     7.19
+Const+PerHour         0.916   5.696    7.4   0.878     7.34
+Recency+ToD(4-blk)    0.893   4.960   22.6   0.847     7.18
+Recency+PerHour       0.902   5.188   14.0   0.860     7.14
+ACI+ToD               0.903   5.300   15.7   0.855     7.26
+HCC(no temp)          0.900   5.077   15.2   0.857     7.11
+HCC+temp(ours)        0.913   5.336    6.6   0.890     7.05
+
+MATCHED to 0.90 (headline):
+method                 width  fail%  spring
+Const+ToD(4-blk)       5.168   17.6   0.855
+Const+PerHour          5.331   14.2   0.859
+Recency+ToD(4-blk)     5.093   18.6   0.856
+Recency+PerHour        5.151   14.8   0.858
+ACI+ToD                5.235   17.7   0.851
+HCC(no temp)           5.072   15.4   0.857
+HCC+temp(ours)         5.082   11.5   0.876
