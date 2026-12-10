@@ -1,0 +1,22 @@
+[step14] eval (GCC ~5 min) ...
+  origin 60
+  origin 80
+  origin 100
+
+==== STEP 14 SIGNIFICANCE (held-out test, 53 weekly origins) ====
+
+(1) conditional UCE, paired per-week at matched 0.90 (lower=better):
+  vs Const+PerHour   :   4.9% redux  CI[-12.3, 16.3]  p=5.16e-01  n.s.
+  vs GCC(hour+temp)  :   3.7% redux  CI[ -3.0, 13.1]  p=1.41e-01  n.s.
+
+(2) failing-cell fraction at matched 0.90 (block-bootstrap reduction):
+  vs Const+PerHour   : 14.2% -> 11.5%  (+2.7 pp, CI[-1.7,4.9], n.s.)
+  vs GCC(hour+temp)  : 16.7% -> 11.5%  (+5.2 pp, CI[1.4,6.5], SIG)
+
+(3) Winkler interval score, paired per-week (lower=better):
+  vs Const+PerHour   :   3.9% better  CI[  2.6,  5.6]  p=1.61e-08  SIG
+  vs GCC(hour+temp)  :   0.5% better  CI[ -0.3,  1.3]  p=1.89e-01  n.s.
+
+Honest summary: HCC+temp is SIGNIFICANTLY sharper (Winkler) than Const+PerHour and
+SIGNIFICANTLY better conditional cells than GCC, but its conditional-cell edge over
+Const+PerHour is NOT significant. No baseline beats it on both axes.
