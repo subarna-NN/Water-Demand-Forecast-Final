@@ -1,0 +1,17 @@
+[step12] GCC eval (~5 min) ...
+  origin 60
+  origin 80
+  origin 100
+
+==== STEP 12: GCC baseline (held-out test; noise floor 6.5%) ====
+NATIVE:
+method                cov   width  fail%  spring  Winkler
+Const+PerHour       0.916   5.696    7.4   0.878     7.34
+GCC(hour+temp)      0.896   5.116   18.3   0.876     7.09
+HCC+temp(ours)      0.913   5.336    6.6   0.890     7.05
+
+MATCHED to 0.90:
+method               width  fail%  spring
+Const+PerHour        5.331   14.2   0.859
+GCC(hour+temp)       5.189   16.7   0.880
+HCC+temp(ours)       5.082   11.5   0.876
