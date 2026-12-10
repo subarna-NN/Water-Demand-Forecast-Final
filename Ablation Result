@@ -1,0 +1,22 @@
+[ablation] evaluating four cells on held-out test ...
+  origin 60
+  origin 80
+  origin 100
+
+==== ABLATION (held-out test, frozen sig=3,tau=20,decay=10; noise floor 6.5%) ====
+NATIVE:
+cell                          cov   width  fail%  spring  Winkler
+Recency+PerHour (neither)   0.902   5.188   14.0   0.860     7.14
+Temperature-only            0.919   5.640    4.4   0.899     7.22
+Hierarchy-only              0.900   5.077   15.2   0.857     7.11
+Both (HCC+temp)             0.913   5.336    6.6   0.890     7.05
+
+MATCHED to 0.90:
+cell                         width  fail%  spring
+Recency+PerHour (neither)    5.151   14.8   0.858
+Temperature-only             5.241   11.4   0.879
+Hierarchy-only               5.072   15.4   0.857
+Both (HCC+temp)              5.082   11.5   0.876
+
+=> Temperature drives the conditional gain (failing cells ~15 -> ~11.5);
+   the hierarchy barely changes failing cells but sharpens Winkler (7.22 -> 7.05).
