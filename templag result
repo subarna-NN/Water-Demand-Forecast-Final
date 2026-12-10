@@ -1,0 +1,21 @@
+[step8] rolling evaluation ...
+  origin 40 / 108
+  origin 60 / 108
+  origin 80 / 108
+  origin 100 / 108
+
+==== STEP 8: temperature-leakage fix (water) ====
+NATIVE (each method own coverage):
+method                    cov   width  fail%  spring
+Const+ToD               0.898   4.838   19.1   0.853
+HCC(no temp)            0.911   4.924   11.1   0.872
+HCC+temp(last-week)     0.914   5.050    4.6   0.894
+HCC+temp(oracle)        0.917   5.112    3.3   0.901
+noise floor (cells <0.85 by chance at true 0.90): 4.0%
+
+MATCHED to 0.90 marginal coverage (honest comparison):
+method                    cov   width  fail%  spring
+Const+ToD               0.900   4.868   18.8   0.855   (f=1.01)
+HCC(no temp)            0.900   4.724   16.0   0.859   (f=0.96)
+HCC+temp(last-week)     0.900   4.777   10.5   0.878   (f=0.95)
+HCC+temp(oracle)        0.900   4.784    9.3   0.882   (f=0.94)
