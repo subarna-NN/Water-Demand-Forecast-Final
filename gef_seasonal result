@@ -1,0 +1,26 @@
+[step13b] evaluating GEFCom seasons with temperature ...
+  origin 30 / 179
+  origin 60 / 179
+  origin 90 / 179
+  origin 120 / 179
+  origin 150 / 179
+
+==== STEP 13b: GEFCom seasonal coverage with temperature (nominal 0.90) ====
+SPRING by year (Const+ToD): confirms spring is on-target every year
+  spring 2005: 0.894 (worst 0.861)
+  spring 2006: 0.890 (worst 0.857)
+  spring 2007: 0.914 (worst 0.838)
+
+All-season coverage:   season   Const+ToD  HCC(noT)  HCC+temp
+                   winter       0.896    0.890    0.912
+                   spring       0.900    0.922    0.921
+                   summer       0.906    0.915    0.917
+                   autumn       0.854    0.864    0.886
+
+AUTUMN (the electricity failure) mean / worst-zone:
+  Const+ToD    mean=0.854  worst=0.828
+  HCC(no temp) mean=0.864  worst=0.817
+  HCC+temp     mean=0.886  worst=0.859
+
+=> spring failure is water-specific; electricity's weak season is AUTUMN;
+   temperature substantially improves autumn (0.854->~0.886) but does not fully close it. 
