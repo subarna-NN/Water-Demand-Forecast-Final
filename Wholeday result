@@ -1,0 +1,15 @@
+[step9] rolling evaluation ...
+  origin 60 / 108
+  origin 90 / 108
+
+==== STEP 9: whole-day coverage and widths ====
+method     mode              whole-day    width
+Const+ToD  no joint              0.318    4.838
+Const+ToD  +joint(native)        0.899   10.574
+HCC+temp   no joint              0.354    5.050
+HCC+temp   +joint(native)        0.899   10.250
+
+==== matched whole-day coverage = 0.90 (honest width comparison) ====
+Const+ToD  whole-day=0.900  width=9.96  (scale=2.06)
+HCC+temp   whole-day=0.900  width=9.52  (scale=1.89)
+=> at equal whole-day 0.90:  Const+ToD+joint=9.96  vs  HCC+temp+joint=9.52  (+4.4% ; negative=narrower=better)
